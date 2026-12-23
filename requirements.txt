@@ -1,0 +1,9 @@
+# Python 3.12. Install with: pip install -r requirements.txt
+pandas==2.3.3
+numpy==2.3.3
+requests==2.32.5
+openpyxl==3.1.5
+matplotlib==3.10.8
+jupyterlab==4.5.3
+ipykernel==6.29.5
+nbconvert==7.16.6
