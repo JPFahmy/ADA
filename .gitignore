@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- ADA project ---
+# Data are downloaded by code/01_get_data.ipynb (Open Play v1.3.0, Zenodo 23419571); never commit them.
+data/
+# Editor / OS files
+.vscode/
+.DS_Store
