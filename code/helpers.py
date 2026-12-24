@@ -1,7 +1,6 @@
 """Shared paths, constants and small functions for the ADA notebooks.
 
-Written with Claude Code (Claude Opus 5.5); reviewed by the project author.
-See AI_LOG.md.
+Code written with the help of Claude Code. Analysis choices and review by the author.
 """
 from pathlib import Path
 import hashlib
@@ -116,3 +115,51 @@ def has_record_in_window(tests: pd.DataFrame, records: pd.DataFrame,
                       by="pid", direction="backward",
                       allow_exact_matches=False, tolerance=window)
     return m.set_index("index")["_rec"].notna().reindex(tests.index, fill_value=False)
+
+
+def clip_sessions(tests: pd.DataFrame, sessions: pd.DataFrame,
+                  window: pd.Timedelta, test_time: str = "datetime") -> pd.DataFrame:
+    """Sessions overlapping [t - window, t) for each test, clipped to the window.
+
+    `sessions` has columns pid, start, end (UTC timestamps) and any others (kept).
+    Returns one row per (test, session) with `test` (the index of `tests`), `t`,
+    the clipped interval `s`-`e` and its length in `minutes`.
+    """
+    t = tests[["pid", test_time]].reset_index(names="test").rename(columns={test_time: "t"})
+    m = t.merge(sessions, on="pid")
+    lo = m["t"] - window
+    keep = (m["start"] < m["t"]) & (m["end"] > lo)
+    m, lo = m[keep].copy(), lo[keep]
+    m["s"] = m["start"].where(m["start"] > lo, lo)      # clip at the start of the window
+    m["e"] = m["end"].where(m["end"] < m["t"], m["t"])   # clip at the test time
+    m["minutes"] = (m["e"] - m["s"]).dt.total_seconds() / 60
+    return m
+
+
+def window_minutes(tests: pd.DataFrame, sessions: pd.DataFrame,
+                   window: pd.Timedelta, test_time: str = "datetime") -> pd.DataFrame:
+    """Minutes of play in [t - window, t) for each test and platform.
+
+    `sessions` has columns pid, platform, start, end (UTC timestamps).
+    Each session is clipped to the window (a session that started earlier counts
+    only from t - window; one still running at t counts only up to t).
+    Overlapping sessions of the same platform are merged, so no minute is counted twice.
+
+    Returns one row per (test, platform) that has play in the window, with
+    `raw` (clipped, not merged) and `merged` minutes. `test` is the index of `tests`.
+    """
+    m = clip_sessions(tests, sessions, window, test_time)
+
+    # Merge overlapping intervals: a new block starts when a session begins after
+    # the latest end seen so far within the same test and platform.
+    keys = ["test", "platform"]
+    m = m.sort_values(keys + ["s"])
+    run_end = m.groupby(keys)["e"].cummax()
+    prev_end = run_end.groupby([m["test"], m["platform"]]).shift()
+    m["block"] = (prev_end.isna() | (m["s"] > prev_end)).cumsum()
+    blocks = m.groupby(keys + ["block"]).agg(s=("s", "min"), e=("e", "max"))
+    blocks["merged"] = (blocks["e"] - blocks["s"]).dt.total_seconds() / 60
+
+    out = m.groupby(keys)["minutes"].sum().rename("raw").to_frame()
+    out["merged"] = blocks.groupby(level=keys)["merged"].sum()
+    return out.reset_index()
