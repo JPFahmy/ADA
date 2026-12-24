@@ -163,3 +163,38 @@ def window_minutes(tests: pd.DataFrame, sessions: pd.DataFrame,
     out = m.groupby(keys)["minutes"].sum().rename("raw").to_frame()
     out["merged"] = blocks.groupby(level=keys)["merged"].sum()
     return out.reset_index()
+
+
+# --- Model data, shared by 03_model and 03b_extensions ---------------------------------------
+OUTCOME = "score_final"
+NUMERIC_CONTROLS = ["age", "edu_level"]
+# categorical controls and their reference level (left out of the 0/1 columns)
+CATEGORICAL_CONTROLS = {"gender": "Man", "adhd": "no", "country": "US", "wave": "1", "device_type": "Mobile"}
+PLAY = ["play_log", "zero_play"]
+GENRE_SHARES = ["share_shooter", "share_rpg", "share_strategy", "share_simulation",
+                "share_sport_racing", "share_puzzle_card", "share_genre_unknown"]   # reference: action_adventure
+
+
+def load_model_data() -> pd.DataFrame:
+    """Tests with `in_model` from analysis.csv.gz, plus play_log = log(1 + hours) and zero_play (0/1)."""
+    df = pd.read_csv(CLEAN_DIR / "analysis.csv.gz")
+    df = df[df["in_model"]].reset_index(drop=True)
+    assert (len(df), df["pid"].nunique()) == (2763, 1344)
+    assert df["play_min"].notna().all()
+    df["play_log"] = np.log1p(df["play_min"] / 60)
+    df["zero_play"] = (df["play_status"] == "zero").astype(int)
+    return df
+
+
+def design(data: pd.DataFrame) -> pd.DataFrame:
+    """Predictor matrix: numeric controls, 0/1 columns for categories (reference left out), play, genres."""
+    X = data[NUMERIC_CONTROLS].astype(float)
+    for col, ref in CATEGORICAL_CONTROLS.items():
+        dummies = pd.get_dummies(data[col].astype(str), prefix=col, dtype=float)
+        X = X.join(dummies.drop(columns=f"{col}_{ref}"))
+    return X.join(data[PLAY + GENRE_SHARES].astype(float))
+
+
+def stars(p: float) -> str:
+    """Significance marks: *** p < 0.001, ** p < 0.01, * p < 0.05."""
+    return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else ""

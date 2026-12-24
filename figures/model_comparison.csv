@@ -1,0 +1,8 @@
+model,n_predictors,R2_mean,R2_std,RMSE_mean,RMSE_std,MAE_mean,MAE_std
+mean only,0,-0.011,0.011,9.478,0.488,7.453,0.225
+controls (OLS),10,0.122,0.034,8.835,0.535,6.826,0.298
+controls + play (OLS),12,0.127,0.036,8.808,0.543,6.803,0.288
+controls + play + genres (OLS),19,0.131,0.041,8.79,0.58,6.779,0.311
+ridge,19,0.133,0.039,8.779,0.578,6.781,0.306
+random forest,19,0.122,0.045,8.833,0.51,6.819,0.242
+neural network (MLP),19,0.131,0.038,8.793,0.564,6.814,0.289

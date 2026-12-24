@@ -1,0 +1,36 @@
+model,fold,n_predictors,R2,RMSE,MAE
+mean only,1,0,-0.0102,10.1866,7.6758
+mean only,2,0,-0.0097,9.535,7.3031
+mean only,3,0,-0.0004,9.218,7.3379
+mean only,4,0,-0.0293,8.872,7.235
+mean only,5,0,-0.0039,9.5808,7.7155
+controls (OLS),1,10,0.0841,9.6997,7.2377
+controls (OLS),2,10,0.1344,8.8284,6.6285
+controls (OLS),3,10,0.161,8.4419,6.5149
+controls (OLS),4,10,0.0894,8.3448,6.7213
+controls (OLS),5,10,0.1413,8.8607,7.0253
+controls + play (OLS),1,12,0.0852,9.6937,7.1901
+controls + play (OLS),2,12,0.1411,8.7944,6.5929
+controls + play (OLS),3,12,0.1673,8.4097,6.5126
+controls + play (OLS),4,12,0.0945,8.3215,6.7051
+controls + play (OLS),5,12,0.149,8.8206,7.0135
+controls + play + genres (OLS),1,19,0.0764,9.7404,7.2362
+controls + play + genres (OLS),2,19,0.1375,8.8129,6.6246
+controls + play + genres (OLS),3,19,0.1746,8.373,6.4545
+controls + play + genres (OLS),4,19,0.1052,8.2723,6.6361
+controls + play + genres (OLS),5,19,0.1623,8.7518,6.9443
+ridge,1,19,0.0794,9.7244,7.2271
+ridge,2,19,0.141,8.7949,6.6193
+ridge,3,19,0.1754,8.3691,6.4679
+ridge,4,19,0.109,8.2543,6.6365
+ridge,5,19,0.1618,8.7541,6.9565
+random forest,1,19,0.0876,9.6809,7.2324
+random forest,2,19,0.1183,8.9104,6.6335
+random forest,3,19,0.1278,8.6072,6.6593
+random forest,4,19,0.0815,8.3809,6.7934
+random forest,5,19,0.1938,8.5858,6.7762
+neural network (MLP),1,19,0.0791,9.7262,7.2379
+neural network (MLP),2,19,0.1457,8.7708,6.6452
+neural network (MLP),3,19,0.165,8.4216,6.5302
+neural network (MLP),4,19,0.1033,8.2809,6.6789
+neural network (MLP),5,19,0.1597,8.7651,6.9776
