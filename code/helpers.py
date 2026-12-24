@@ -165,7 +165,7 @@ def window_minutes(tests: pd.DataFrame, sessions: pd.DataFrame,
     return out.reset_index()
 
 
-# --- Model data, shared by 03_model and 03b_extensions ---------------------------------------
+# --- Model data, shared by the model notebooks (03_model, 03b, 03c, 03d) -------------------------
 OUTCOME = "score_final"
 NUMERIC_CONTROLS = ["age", "edu_level"]
 # categorical controls and their reference level (left out of the 0/1 columns)
@@ -198,3 +198,39 @@ def design(data: pd.DataFrame) -> pd.DataFrame:
 def stars(p: float) -> str:
     """Significance marks: *** p < 0.001, ** p < 0.01, * p < 0.05."""
     return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else ""
+
+
+# --- Habitual play and shared OLS, used by 03b, 03c and 03d ----------------------------------
+# log(1 + hours per week) column -> hours-per-week column of habitual.csv.gz (built in 02_clean, step 9)
+HAB_COLS = {"hab_log": "hab_hours_week", "shooter_log": "hab_shooter_hours_week", "other_log": "hab_other_hours_week"}
+LINKED = ["steam_linked", "xbox_linked", "nintendo_linked"]
+
+
+def control_columns(data: pd.DataFrame) -> list:
+    """Names of the control columns of design(): numeric controls and 0/1 category columns."""
+    return [c for c in design(data).columns if c not in PLAY + GENRE_SHARES]
+
+
+def with_controls(data: pd.DataFrame) -> pd.DataFrame:
+    """`data` plus the control columns of design(), prefixed with x_ (the same controls as in 03_model)."""
+    return data.join(design(data)[control_columns(data)].add_prefix("x_"))
+
+
+def load_habitual_tests() -> pd.DataFrame:
+    """Tests with `in_model` (load_model_data), joined with habitual.csv.gz (one row per person), with the
+    log(1 + hours per week) columns, whole tracked period and before the first test (_pre), and the x_ controls."""
+    df = load_model_data()
+    hab = pd.read_csv(CLEAN_DIR / "habitual.csv.gz")
+    assert hab["pid"].is_unique
+    hd = df.merge(hab, on="pid", how="left", validate="many_to_one")
+    for new, col in HAB_COLS.items():
+        hd[new] = np.log1p(hd[col])
+        hd[new + "_pre"] = np.log1p(hd[col + "_pre"])
+    return with_controls(hd)
+
+
+def fit_ols(data: pd.DataFrame, outcome: str, terms: list, controls: list):
+    """OLS of `outcome` on `terms` + `controls`, standard errors clustered by pid."""
+    import statsmodels.api as sm
+    X = sm.add_constant(data[terms + controls].astype(float))
+    return sm.OLS(data[outcome].astype(float), X).fit(cov_type="cluster", cov_kwds={"groups": data["pid"]})
