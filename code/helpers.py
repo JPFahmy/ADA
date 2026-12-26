@@ -14,6 +14,8 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"        # the downloaded Zenodo zip
 CLEAN_DIR = DATA_DIR / "clean"    # the files we keep from it
 FIG_DIR = ROOT / "figures"
+RESULTS_DIR = FIG_DIR / "results"  # result tables (CSV, full precision), written by 02-03d
+PAPER_DIR = FIG_DIR / "paper"      # the paper's tables (.tex) and figures (.pdf), written by 03c and 04
 
 # --- Reproducibility ---------------------------------------------------------
 SEED = 42
