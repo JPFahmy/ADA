@@ -1,0 +1,144 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Play as a predictor of attention}
+Figure~\ref{fig:models} compares the models on people they have not seen. The controls alone
+explain about 12\% of the variation in scores. Adding play time brings this to 12.7\%, and
+adding genres to 13.1\%. Play time reduces the error in all five folds, but by only 0.03 points on
+average, on a score whose standard deviation is 9.5.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_models}
+\caption{Prediction of the attention score on unseen people. Each grey dot is one fold, and the blue dot is the mean, also written on the right. The models differ much less from each other than the folds do. Table~\ref{tab:models} gives all the measures.}
+\label{fig:models}
+\end{figure}
+
+\subsection{Linear and non-linear models}
+They do not. The neural network does as well as the linear models, and the random forest slightly
+worse. This analysis therefore gives no sign of a non-linear effect that the linear models would miss.
+
+\subsection{The association between play and attention}
+Among people who played, those who played more scored slightly higher. The difference
+between 7.5 and 37.9 hours over 14 days, which are the first and third quartiles of play time,
+corresponds to 0.9 points (95\% confidence interval 0.3 to 1.5). The two play variables are
+jointly significant ($F(2, 1343) = 6.32$, $p = 0.002$). Table~\ref{tab:coefficients} in the
+appendix gives the coefficients of the full linear model.
+
+This association is small: taking the test on a non-mobile device, for instance, corresponds to 6.2
+points. It is unlikely to be due to chance, but too small for play time to say much about the
+score of a given person.
+
+The genre shares are also jointly significant ($F(7, 1343) = 3.92$, $p < 0.001$). Taken one by
+one, only simulation games differ clearly from action-adventure, with lower scores. Since seven
+genres are tested at once, this single result should be read with caution. Shooters do not stand out.
+
+\subsection{Robustness of the association}
+The association with play time holds in all seven checks. In the six that keep the score as the
+outcome, the coefficient stays between 0.58 and 0.72 (Figure~\ref{fig:robustness}). It is slightly
+larger among people whose play is well covered by the data. The seventh check agrees: people who
+played more also answered slightly faster ($p = 0.007$). People with a linked Steam account
+score about three points higher, perhaps because they are more used to a mouse, but this does not
+explain the role of play time.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_robustness}
+\caption{Coefficient of play time in the main model and in the six checks that keep the score as the outcome, with 95\% intervals. No interval includes zero.}
+\label{fig:robustness}
+\end{figure}
+
+The genre shares are also jointly significant in every check (Table~\ref{tab:robustness}). The
+result for simulation games is less solid: it is no longer significant among people with at least
+80\% of their play tracked, nor with one test per person. It should be seen as a lead rather than a
+finding.
+
+\subsection{Player profiles}
+The silhouette is highest for seven groups (Figure~\ref{fig:choice} in the appendix), but its
+value is low (0.234). Players form a continuum rather than clearly separate types. Each
+group is built around one dominant genre (Figure~\ref{fig:profiles}), and fans of simulation and of
+puzzle and card games play much less than the others. The last group gathers games without a
+usable genre, and has no meaning as a player type. Six groups are stable. The simulation group is
+less so, with a Jaccard index of 0.70, below the usual threshold of 0.75.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_profiles}
+\caption{The seven player profiles (rows) and the average share of play time that each spends in each genre, in \%. Darker cells mean a larger share. The size of the group and its median play time over 14 days are given on the left.}
+\label{fig:profiles}
+\end{figure}
+
+Taken together, the groups differ slightly in attention ($F(6, 1295) = 2.31$, $p = 0.032$). The
+simulation group and the sport and racing group score about two to two and a half points lower than
+the largest group, but neither difference is significant once the number of comparisons is taken
+into account (Table~\ref{tab:profiles}). The result is almost the same when play time is added to
+the model ($p = 0.049$). Overall, the profiles tell the same story as the genre shares, and add
+little to it.
+
+\subsection{The same person at different times}
+When people played more than usual before a test, their score was not higher
+(Figure~\ref{fig:within}). Doubling one's play time\footnote{More precisely, doubling $1 +
+\mathrm{hours}$, the quantity used in the models.} goes with a change of $-0.23$ points
+(95\% interval $-0.56$ to $0.10$, $p = 0.18$). The conclusion is the same without the control for
+device ($p = 0.41$). Between different people, the same doubling corresponds to $+0.41$ points,
+which lies outside this interval. The absence of a result is therefore not only a matter of
+imprecision.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_between_within}
+\caption{The same doubling of play time, seen in two ways, with 95\% intervals. People who play
+more than others score slightly higher (top), but a person who plays more than usual does not
+(bottom).}
+\label{fig:within}
+\end{figure}
+
+Two reservations apply. Only 26\% of the variation in play time is found within people, which
+leaves less information to work with. Errors in the measurement of play also weigh more
+heavily in this type of comparison, and pull the result towards zero.
+
+\subsection{Logged and self-reported play}
+Participants report more play than the logs contain: a median of 15 hours per week,
+against 8.2 hours logged. Part of the gap is expected, because self-reports cover all
+platforms and logs do not. The two measures agree only moderately. Their correlation
+is 0.36 on the log scale, and 0.41 among people whose tracked platforms cover at least
+80\% of their play. This is close to the average of 0.38 found for digital media in
+general \cite{parry2021}.
+
+Despite this weak agreement, the two measures lead to the same conclusion
+(Table~\ref{tab:selfreport}). One standard deviation more of play corresponds to about 0.9 points,
+whether play is logged or reported.
+
+\begin{table}[htbp]
+\centering
+\caption{Change in attention score for one standard deviation more of play, according
+to the measure used. Same 2,506 tests and 1,197 people in each row, same controls.}
+\label{tab:selfreport}
+\input{\resultsdir/tab_selfreport}
+\end{table}
+
+\subsection{Exploratory analysis: habitual play and shooters}
+The data support the first hypothesis. Habitual play is clearly associated
+with attention, and when both measures are in the same model, only habitual play
+remains (Table~\ref{tab:habitual}). Reaction times agree: people who usually play more
+answer faster.
+
+\begin{table}[htbp]
+\centering
+\caption{Exploratory analysis of habitual play (2,732 tests, 1,322 people). Play is on
+the scale $\log(1 + \mathrm{hours})$, per week for habitual play. For reaction time, the
+coefficients are multiplied by 100 and read approximately as percentages; a negative value means
+faster answers.}
+\label{tab:habitual}
+\input{\resultsdir/tab_habitual}
+\end{table}
+
+The second hypothesis is not supported. Time spent on shooters shows no clear
+association, while time spent on other games does, and the difference between the two is
+significant ($p = 0.009$). This goes against the idea that shooters are the games
+most closely linked to attention. A caveat is that shooters take up little time in this sample: the
+median is about half an hour per week.
+
+With play before the first test only (949 people), the association with habitual play
+is weaker but remains (1.20, 95\% interval 0.49 to 1.91). In this smaller sample, the
+coefficients are again lower for shooters (0.44) than for other games (1.02).

@@ -1,0 +1,72 @@
+% ADA 2026 semester project -- Jean-Paul Fahmy
+% To compile in Overleaf (template "Template for SIAM Journals"): main.tex, references.bib,
+% sections/ and figures/ must be at the top level, next to siamart171218.cls and siamplain.bst.
+% Set main.tex as the main document. Without the SIAM class, a red warning is printed.
+\newif\ifsiam \siamtrue
+\IfFileExists{siamart250211.cls}{\documentclass[onefignum,onetabnum]{siamart250211}}{%
+\IfFileExists{siamart220329.cls}{\documentclass[onefignum,onetabnum]{siamart220329}}{%
+\IfFileExists{siamart190516.cls}{\documentclass[onefignum,onetabnum]{siamart190516}}{%
+\IfFileExists{siamart171218.cls}{\documentclass[onefignum,onetabnum]{siamart171218}}{%
+\siamfalse\documentclass[10pt]{article}}}}}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,xcolor,needspace}
+\ifsiam\else\usepackage[margin=1.3in]{geometry}\usepackage{hyperref}\fi
+\emergencystretch=2em
+\graphicspath{{figures/paper/}{../figures/paper/}}
+% Tables written by code/04_figures.ipynb: figures/paper/ next to main.tex or one level up
+\newcommand{\resultsdir}{../figures/paper}
+\IfFileExists{figures/paper/tab_exclusions.tex}{\renewcommand{\resultsdir}{figures/paper}}{}
+
+\title{Logged Video Game Play and Attention Control in Adults}
+\ifsiam
+  \headers{Video Game Play and Attention Control}{Jean-Paul Fahmy}
+  \author{Jean-Paul Fahmy\thanks{HEC Lausanne, University of Lausanne. Semester project for the course
+  Advanced Data Analytics, autumn 2026.}}
+\else
+  \author{Jean-Paul Fahmy}
+\fi
+
+\begin{document}
+\maketitle
+\ifsiam\else\begin{center}\textcolor{red}{\textbf{Draft layout: SIAM class not found.}}\end{center}\fi
+
+\begin{abstract}
+Studies that link video games to attention mostly rely on what people say they
+play. This paper uses play time recorded by Steam, Xbox and Nintendo instead. It
+combines the Open Play data with 2,763 attention tests taken by 1,344 adult
+players, and asks whether the amount and type of play are associated with
+attention control, and whether non-linear models or player profiles reveal
+anything that a linear model misses. People who played more in the 14 days before
+a test scored slightly higher, and this held in all seven robustness checks. The
+difference is small: adding play time raises the share of variation explained on
+unseen people from 12.2\% to 12.7\%. A random forest and a small neural network do
+not predict better than linear models, and seven player profiles found by $k$-means
+differ little. When the same person played more than usual, their score did not
+rise. In an exploratory analysis, play over the whole tracked period was more
+strongly associated with attention than recent play. The results point to stable
+differences between people, or to effects that build up over a long time, rather
+than to a benefit of playing more in a given fortnight.
+\end{abstract}
+
+\ifsiam
+\begin{keywords}
+video games, attention control, digital trace data, cross-validation, $k$-means
+\end{keywords}
+\fi
+
+\input{sections/02_introduction}
+\input{sections/03_question_literature}
+\input{sections/04_methodology}
+\input{sections/05_data}
+\input{sections/06_implementation}
+\input{sections/07_results}
+\input{sections/08_conclusion}
+
+\IfFileExists{siamplain.bst}{\bibliographystyle{siamplain}}{\bibliographystyle{plain}}
+\needspace{8\baselineskip}
+\bibliography{references}
+
+\appendix
+\input{sections/09_appendix_tools}
+\input{sections/10_appendix_results}
+\end{document}

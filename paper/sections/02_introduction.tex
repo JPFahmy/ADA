@@ -1,0 +1,32 @@
+\section{Introduction}
+\label{sec:introduction}
+Do video games sharpen attention? The idea is attractive, since many games ask
+players to react quickly while ignoring distractions. It has been studied for more
+than twenty years, and the answer still depends on how the question is asked.
+Comparisons between frequent players and non-players often show a clear gap. The
+gap shrinks, or disappears, when all levels of play are considered
+(Section~\ref{sec:literature}).
+
+One weakness runs through many of these studies: play time is usually what
+participants say it is, and such estimates agree only moderately with records
+\cite{parry2021}. If play is measured badly, a real association can be hidden, and a
+false one can appear.
+
+This paper uses records instead. Here, \emph{play} means the time a video game was
+running on a Steam, Xbox or Nintendo Switch account that the participant linked to the study.
+What participants say they play is always called \emph{self-reported play}. The Open Play data \cite{ballou2025,openplaydata}
+combine the play history of adults on several gaming platforms with a short test
+of attention control, taken up to three times. This makes it possible to measure
+play in the 14 days before each test, to describe which types of game were played,
+and to follow the same people over time.
+
+Linear models first measure whether play is associated with attention once age, education and
+other characteristics are taken into account. A random forest and a neural network then look for
+patterns that a linear model cannot see, and $k$-means groups people by what they play. Three further
+analyses compare each person with themselves, compare logged with self-reported play, and look at
+play over a longer period.
+
+The main finding has two sides. People who play more do score slightly higher, and
+this result is stable. However, play time says very little about the score of a
+given person, more flexible models do not change the picture, and the same person
+does not score higher after playing more than usual.

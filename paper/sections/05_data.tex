@@ -1,0 +1,135 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Source}
+The data come from Open Play, version 1.3.0 \cite{ballou2025,openplaydata}, a
+study of adult players in the United States and the United Kingdom. It combines
+play records from Steam, Xbox, Nintendo Switch, iOS and Android with surveys and
+a test of attention. The data are published under a CC0 licence with an
+additional clause that forbids re-identifying participants. This paper uses the
+1,389 people who took the attention test at least once. They are 18 to 40 years
+old, with a mean age of 27.
+
+\subsection{Outcome: attention control}
+The measure is the Simon Squared test \cite{burgoyne2023}. An arrow points
+left or right, and the participant selects the button whose label matches its
+direction while ignoring where the arrow and the button appear. The score is
+the number of correct minus incorrect answers given within 90 seconds.
+
+The test was offered in waves 1, 3 and 5 of the study. The file contains 2,911
+tests. Two people took it twice in the same wave, and I keep their first
+attempt, which leaves 2,909 tests. The average score rises from 56.6 in wave 1 to 58.2 in
+wave 3 and 59.2 in wave 5. The same pattern appears among the 535 people present in all
+three waves, which is consistent with a practice effect, so the models control for wave.
+They also control for device, because scores are lower on mobile devices (mean 52.6) than on
+others (59.5).
+
+\subsection{Logged play in the 14 days before a test}
+The main measure is the number of minutes played on Steam, Xbox and Nintendo
+Switch in the 14 days before each test. Fourteen days is long enough to smooth
+over an unusual week, and short enough that the windows of successive tests,
+typically 28 days apart, rarely overlap.
+
+Steam does not report individual sessions. For each game, it gives two running
+counters: total play time (\texttt{playtime\_forever}) and play time over the last two weeks
+(\texttt{playtime\_2weeks}). The second looks close to the measure needed here, but its two weeks
+end when Steam is queried, not when the participant takes the test. I therefore use the
+sessions that the authors of the data set reconstructed from the total counter, in their
+corrected version. Start and end times are approximate, which matters little over 14 days.
+
+Steam also sells software that is not a game, such as Blender or Wallpaper
+Engine, and records its use in the same way. I remove every Steam title to which
+the store assigns a software genre, for example ``Utilities'' or ``Animation \&
+Modeling''. This concerns 35 titles and about 1.8\% of the minutes logged in the
+windows.
+
+Sessions that cross a limit of the window count only for the part inside it.
+Steam sessions sometimes overlap, for instance when two games are open at once.
+I merge them so that no minute is counted twice, which removes 4.3\% of Steam
+play time and nothing noticeable on the other platforms. Among tests with
+recorded play, the median is 18.9 hours over 14 days and the mean 27.2 hours.
+The maximum is 168 hours, or 12 hours a day, which probably includes idle time.
+Figure~\ref{fig:hours} shows that play time is very uneven.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_play_hours}
+\caption{Hours of play in the 14 days before a test, for the 2,539 tests with recorded
+play. Each bar covers five hours, and the dashed line marks the median. Most tests follow
+moderate play, while a few follow more than 100 hours, which is why the models use the
+logarithm of play time.}
+\label{fig:hours}
+\end{figure}
+
+\paragraph{Tests without recorded play}
+Among the 2,909 tests, 2,539 have at least one game recorded in the window. In 232 other
+cases, the person has records on a linked platform both before the window and after the test.
+The account was therefore probably being tracked, and play is set to zero. In the last 138
+cases, the records stop before the test or start only after it, so it is impossible to tell whether
+the person did not play or was not tracked. These tests are left out of the main analysis.
+Adjusted for wave and device, they score 1.6 points lower than the others (95\% confidence
+interval $-3.7$ to $0.6$). The difference is not statistically clear, but with so few tests a
+moderate gap cannot be ruled out.
+
+\subsection{Type of play, self-reported play and controls}
+\label{sec:genres}
+\paragraph{Genres}
+Genres come from the game information supplied with the data. I group them into
+seven categories: shooter, role-playing, strategy, simulation, sport and racing,
+puzzle and card games, and action-adventure. When a game belongs to several
+categories, I make the simplifying assumption that its play time is divided equally between
+them, so that each minute counts once.
+
+The label ``Indie'' is not used as a genre, because it says that a game comes from an
+independent studio, not how it is played: Stardew Valley, a farming game, and Balatro, a card
+game, both carry it. It covers 29\% of play time, but almost all of these games also have a genre
+that describes the gameplay, and their time is counted there. In total, 94.6\% of play time can be
+assigned to at least one category. The rest is recorded as unknown genre.
+
+\paragraph{Self-reported play}
+When they joined the study, participants stated how much time they spend playing in
+an average week. I compare this with logged play divided by two, so that both are
+in hours per week. The answer is missing for 226 of the 2,763 tests used in the
+models, which are left out of this comparison only.
+
+\paragraph{Controls}
+Age, gender, education, country and ADHD come from the same survey. Gender has
+three groups: men, women, and a third group for people who describe their gender in
+another way, which is too small to divide further. Education is a scale with six
+levels, from less than a high school diploma to a master's degree or higher. ADHD
+means a formal diagnosis reported by the participant.
+
+\subsection{Exclusions}
+Table~\ref{tab:exclusions} lists the tests left after each step. Five people preferred not to
+give their gender or education, and I leave out their eight tests rather than guess an answer.
+Refusing to answer about ADHD is more common (77 people), so these participants stay in the
+sample as a separate category.
+
+\begin{table}[htbp]
+\centering
+\caption{Tests and people left after each step of the cleaning.}
+\label{tab:exclusions}
+\input{\resultsdir/tab_exclusions}
+\end{table}
+
+\subsection{Limits of the data}
+\begin{itemize}
+  \item \textbf{Missing play.} PlayStation is not covered, and Nintendo records include only
+        games published by Nintendo \cite{ballou2025}. According to participants, the tracked
+        platforms cover on average 84\% of their play. Play time is therefore understated for
+        some people, which can make an association look weaker than it is. A robustness check
+        keeps only the 948 people for whom this share is at least 80\%.
+  \item \textbf{Idle time.} Logs cannot tell active play from a game left running, so they may
+        also overstate play \cite{ballou2025}.
+  \item \textbf{Mobile games.} Play on iOS and Android is left out. These data give a daily total
+        without the title of the game, for only 155 of the 1,344 people in the models.
+  \item \textbf{Start of tracking.} For 100 tests, the first Steam record falls within the 14 days
+        before the test, so part of the window may not have been tracked.
+  \item \textbf{Timing of self-reports.} Participants estimated their weekly play a median of 55
+        days before the test, so this answer and the logs do not describe the same period.
+  \item \textbf{Broad genres.} Action-adventure is the largest category and brings together
+        platform, fighting and adventure games. An effect specific to one of them could go
+        unnoticed.
+  \item \textbf{Sample.} Participants are players who agreed to share their data, and someone
+        else may have used their account. They do not represent all adults, or all players.
+\end{itemize}

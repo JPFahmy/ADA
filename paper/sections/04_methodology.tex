@@ -1,0 +1,97 @@
+\section{Methodology}
+\label{sec:methodology}
+
+The data follow about 1,350 adults who play video games. Each took the same short test of
+attention up to three times, usually about a month apart, and each of these rounds is called a
+\emph{wave}. For every test, I measure what the person played in the 14 days before it.
+Section~\ref{sec:data} describes the data in detail.
+
+The analysis asks whether play is \emph{associated} with attention among otherwise similar
+people, and whether it helps to \emph{predict} the score of a person the model has never seen. An
+association can be real and still be of little use for prediction, so I report both.
+
+\subsection{Variables}
+The outcome is the Simon Squared score. The controls are age, gender, education
+(a scale from 1 to 6), ADHD diagnosis, country, wave and device. Categories enter
+as 0/1 variables, compared with a reference group: men, no ADHD diagnosis, United
+States, wave 1 and mobile device.
+
+Play time is very unequal between people, so it enters as
+$\log(1 + \mathrm{hours})$, which limits the weight of the heaviest players. A
+second variable marks the tests with no play in the window. It is needed because
+such tests have a share of zero in every genre and would otherwise be confused
+with action-adventure, the reference genre. Genres enter as shares of play time.
+
+I leave out the mean reaction time and the number of trials. Both come from the
+same test as the score and are almost another version of it (correlations of
+$-0.89$ and $0.91$). Including them would give the models the answer.
+
+\subsection{Models}
+The models go from simple to complex, and each has a purpose. The first predicts the
+\textbf{mean} score for everyone, and any useful model must do better. Three linear
+regressions follow: \textbf{controls} only, then \textbf{controls and play}, which answers the
+main question, then \textbf{controls, play and genres}. \textbf{Ridge regression} uses the
+same variables with a penalty that shrinks the coefficients and limits overfitting. Finally, a
+\textbf{random forest} (an average of 300 decision trees) and a small \textbf{neural
+network} can find non-linear effects and interactions. If these two predicted better than the
+linear models, this would suggest that the linear models miss something.
+
+\subsection{Evaluation}
+I use five-fold cross-validation: each model is trained on four fifths of the participants
+and tested on the last fifth, in turn. The split is made by person, not by test. Otherwise a model
+could recognise a participant it has already seen, and would look better than it is. The settings of
+ridge, the random forest and the neural network are chosen within the training data only
+(Table~\ref{tab:settings} in the appendix). Performance is measured by $R^2$, the share of the
+variation in scores that is explained.
+
+\subsection{Coefficients and uncertainty}
+To measure the association itself, I estimate the full linear model on all 2,763
+tests. A person can contribute up to three tests, which resemble each other, so
+standard errors are clustered by person. Joint tests assess the two play
+variables together (play time on the log scale and the marker for tests with no play), then the
+seven genre shares together (six genres and the unknown genre, compared with
+action-adventure).
+
+\subsection{Player profiles}
+To see whether players form distinct types, I group them with $k$-means. Each person is
+described by play time and by the share of each genre, averaged over their tests and standardised.
+People with no play in any of their windows are left out, which leaves 1,296 people. The number of
+groups, between 2 and 8, is chosen with the silhouette, which measures how well each person fits
+their own group compared with the nearest other one. It was fixed before looking at the attention
+scores. To test whether the groups are stable, I repeat the clustering on 100 random samples of the
+participants. The Jaccard index then measures how much each group overlaps with its closest match;
+an average above 0.75 indicates a stable group \cite{hennig2007}.
+
+A linear model then compares the attention scores of the groups, with the same
+controls as before. Testing six differences makes it more likely that one appears
+by chance, so their $p$-values are adjusted with the Holm method.
+
+\subsection{The same person at different times}
+The models above compare different people. To compare each person with themselves, I use the 933
+people who have at least two tests (2,352 tests) and give each of them their own intercept.
+Everything that does not change between tests, such as education, then drops out of the
+comparison. Wave and device stay in the model, because both can change from one test to the next. The
+standard errors count the individual intercepts as parameters, which makes the intervals cautious.
+
+\subsection{Logged and self-reported play}
+Participants stated once, when they joined the study, how much they play in an average
+week. After comparing this answer with logged play, I estimate the same regression three
+times on the same tests: with logged play over 14 days, with self-reported play, and with
+habitual logged play. Each measure is standardised, so that the coefficients can be compared.
+
+\subsection{Exploratory analysis: habitual play and shooters}
+Habitual play is the average number of hours per week over the whole period in which a person was
+tracked. I keep people tracked for at least eight weeks (1,322 people, 2,732 tests, median 31
+weeks). Linear models compare habitual play with play in the last 14 days, then shooters with other
+games, and are repeated with the logarithm of the reaction time as the outcome. They also control for
+the platforms a person has linked. Because this period can include play that took place
+\emph{after} a test, I repeat the analysis with the sessions before the first test only.
+
+\subsection{Robustness checks}
+\label{sec:robustmethod}
+Seven checks each change one thing in the full linear model. Three change the
+controls: they add the time of day of the test, add the platforms each person has linked, or
+separate people who identify as having ADHD without a formal diagnosis. Three change
+the sample: only people whose tracked platforms cover at least 80\% of their play, only
+the first test of each person, or no tests on mobile devices. The last one replaces the
+score with the logarithm of the reaction time.

@@ -1,0 +1,49 @@
+\section{Additional results}
+\label{app:results}
+This appendix gives the detailed results behind the figures of Section~\ref{sec:results}.
+
+\begin{table}[htbp]
+\centering
+\caption{Settings tried for each model, and those selected in at least two of the five folds.}
+\label{tab:settings}
+\input{\resultsdir/tab_settings}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Prediction of the attention score on unseen people: mean over five folds, with the standard deviation in parentheses. RMSE is the root mean squared error and MAE the mean absolute error. Higher $R^2$ and lower errors are better.}
+\label{tab:models}
+\input{\resultsdir/tab_models}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Main coefficients of the full linear model, in points of the attention score (2,763 tests, 1,344 people, standard errors clustered by person). Genre shares are compared with action-adventure.}
+\label{tab:coefficients}
+\input{\resultsdir/tab_coefficients}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Robustness of the main results. Each row changes one thing in the full linear model. ``Genres'' is the joint test of the seven genre shares. The coefficients for reaction time are on another scale: a negative value means faster answers.}
+\label{tab:robustness}
+\input{\resultsdir/tab_robustness}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{fig_kmeans_choice}
+\caption{Choice of the number of groups. Left: silhouette, highest for seven groups. Right: within-group variance (inertia), which falls without a clear elbow.}
+\label{fig:choice}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Player profiles. ``Share'' is the average share of play time in the main genre, ``Hours'' the median over 14 days, and ``Stab.'' the mean Jaccard index over 100 bootstrap samples. ``Difference'' is the gap in attention score with the first group, adjusted for the controls (2,531 tests, 1,296 people); $p$-values use the Holm correction.}
+\label{tab:profiles}
+\input{\resultsdir/tab_profiles}
+\end{table}

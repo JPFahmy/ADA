@@ -1,0 +1,36 @@
+\section{Implementation}
+\label{sec:implementation}
+
+\subsection{Organisation of the code}
+The project is written in Python 3.12. Each stage has its own notebook, which reads
+the files saved by earlier stages and can be run alone: obtaining the data, cleaning
+them, fitting the main models, comparing measures of play, building player profiles,
+testing robustness, and producing the figures and tables. Functions used in several notebooks
+are kept in one module, \texttt{helpers.py}. The data are downloaded from Zenodo by the
+first notebook, which also verifies that the file is complete.
+
+The data are handled with pandas and NumPy, the prediction models and $k$-means come
+from scikit-learn, and the regressions with clustered standard errors from
+statsmodels. The versions are fixed in \texttt{requirements.txt}, and every random
+step uses the same seed (42). The whole project runs in
+five to seven minutes on one processor of the Nuvolos workspace, including the download of the data, and
+reproduces the tables of this paper exactly.
+
+\subsection{From sessions to play time}
+The largest part of the work was to turn about 1.8 million sessions into one
+number per test. For each test, the code selects the sessions that overlap the
+14-day window, cuts them at its limits, and merges those that overlap on the same
+platform. Time by genre is computed before this merging, since a merged block can
+contain several games and could no longer be divided between them.
+
+\subsection{Settings and set-up problems}
+The settings of the models are chosen by a second cross-validation with four folds, also split by
+person and run inside the training data (Table~\ref{tab:settings} in the appendix). The settings chosen
+are cautious ones: strong penalties, and at least 30 tests per leaf in the forest. This is expected when the
+link is weak. A very flexible model also learns details that are due to chance and do not appear in new
+people, while a restrained model keeps only the general trend.
+
+Two problems had to be solved. The neural network first did no better than the mean ($R^2 = 0.001$),
+because the score was not standardised, and it then needed a wider range of penalties. The first
+$k$-means solution, with 20 random starts, was not the best one, so I raised the number of starts to 300.
+This was done before the attention scores of the groups were computed.

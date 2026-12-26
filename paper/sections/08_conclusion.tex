@@ -1,0 +1,45 @@
+\needspace{8\baselineskip}
+\section{Conclusion}
+\label{sec:conclusion}
+
+\subsection{Answer to the question}
+The amount of play is associated with attention control in this sample, but weakly.
+Players with more logged hours score slightly higher, and the result holds in every
+check. Knowing how much someone plays, however, barely improves the prediction of their
+score. The type of game matters a little when all genres are taken together, but no
+single genre stands out reliably.
+
+Non-linear models and player profiles reveal nothing important that the linear model
+misses. The random forest and the neural network predict no better, and the profiles
+found by $k$-means repeat what the genre shares already show.
+
+The most informative result comes from comparing people with themselves. Those who play
+more score higher, but the same person does not score higher after playing more than
+usual. Together with the stronger association for habitual play, this suggests that the
+link reflects either stable differences between people or effects that build up slowly.
+People with better attention may, for example, enjoy demanding games more. These data
+cannot decide between the two explanations.
+
+\subsection{How this compares with earlier work}
+The small size of the association agrees with studies that use the full range of players
+\cite{unsworth2015,waris2019}, and is far from the gap of half a standard deviation
+found between regular action game players and others \cite{bediou2018}. Part of this difference is expected,
+since everyone in this sample plays. Measuring play with logs does not make the
+association much stronger, and self-reports lead to the same conclusion. Unlike what research on action
+games would suggest \cite{bavelier2019}, shooters are not the games most closely linked
+to attention here, although this analysis was exploratory.
+
+\subsection{Limits}
+The study is observational, so none of these results shows that games improve or
+harm attention. Attention is measured by a single short test. Play on untracked
+platforms is missing, idle time cannot be removed, and the participants are players who
+agreed to share their data (Section~\ref{sec:data}). Finally, many analyses were run.
+The main question, the models and the clustering were planned in advance, but the
+hypotheses on habitual play and shooters were not, and need to be tested on other data.
+
+\subsection{What I would do next}
+I would first test the two exploratory hypotheses on new data, with the analysis fixed
+in advance. A longer follow-up would show whether attention changes in people who start
+or stop playing for several months, which a window of 14 days cannot capture. It would
+also be useful to describe games by what they demand from the player, such as speed or
+planning, rather than by genre, as Smith and Basak \cite{smith2023} recommend.

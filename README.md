@@ -9,7 +9,7 @@ Author: Jean-Paul Fahmy
 
 *Code written with the help of Claude Code. Analysis choices and review by the author.*
 
-Paper: `paper.pdf` (to be added) · Video: (link to be added)
+Paper: `paper.pdf` · Video: (link to be added)
 
 ## Requirements
 - **Python 3.12 is required.** The pinned SciPy (1.18.1) does not install on Python 3.11.
@@ -31,7 +31,7 @@ From the repository root, one command runs every notebook in order, each in a fr
 ```bash
 bash run_all.sh
 ```
-It takes about **TIME** in total (measured on **MACHINE**), plus the download on the first run. The notebooks
+It takes 5 to 7 minutes in total, download included (276 s and 383 s in two runs on Nuvolos with one CPU core). The notebooks
 can also be opened and run one by one in Jupyter, in this order:
 
 | Notebook (`code/`) | What it does |
@@ -49,6 +49,7 @@ Shared paths, constants and functions are in `code/helpers.py`. All random steps
 ## Output
 - `figures/results/`: every result table as CSV (aggregates only, full precision).
 - `figures/paper/`: the paper's tables (`tab_*.tex`, LaTeX `tabular` bodies) and figures (`fig_*.pdf`).
+- `paper/`: the LaTeX source of the paper, compiled on Overleaf with the SIAM template.
 
 These files are in the repository, so a run can be checked against them. After `bash run_all.sh`,
 ```bash
