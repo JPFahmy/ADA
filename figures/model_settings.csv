@@ -1,0 +1,6 @@
+model,setting,values_tried,fold_1,fold_2,fold_3,fold_4,fold_5
+ridge,alpha,0.01; 0.03162277660168379; 0.1; 0.31622776601683794; 1.0; 3.1622776601683795; 10.0; 31.622776601683793; 100.0; 316.22776601683796; 1000.0,100.0,100.0,100.0,100.0,100.0
+random forest,max_depth,4; 8; None,None,8,None,8,8
+random forest,min_samples_leaf,10; 30; 100,30,100,30,30,30
+neural network (MLP),hidden_layer_sizes,"(16,); (32,); (32, 16)","(32,)","(32,)","(32,)","(32,)","(32,)"
+neural network (MLP),alpha,0.01; 0.1; 1.0; 10.0; 100.0,10.0,10.0,10.0,10.0,10.0

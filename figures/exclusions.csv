@@ -1,0 +1,5 @@
+step,tests,people,tests_removed
+Simon tests in the data,2911,1389,0
+one test per person and wave (step 1),2909,1389,2
+play known: observed or zero (step 3),2771,1349,138
+"no missing control (gender, education)",2763,1344,8
