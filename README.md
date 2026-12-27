@@ -9,7 +9,7 @@ Author: Jean-Paul Fahmy
 
 *Code written with the help of Claude Code. Analysis choices and review by the author.*
 
-Paper: `paper.pdf` · Video: (link to be added)
+Paper: `paper.pdf` · Video: [recording (14 min)](https://drive.google.com/file/d/1lTasZJ94ujkzFdR8uXWgcon4ykhO7LKp/view?usp=sharing)
 
 ## Requirements
 - **Python 3.12 is required.** The pinned SciPy (1.18.1) does not install on Python 3.11.
