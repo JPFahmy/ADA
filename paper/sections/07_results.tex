@@ -15,7 +15,7 @@ average, on a score whose standard deviation is 9.5.
 \end{figure}
 
 \subsection{Linear and non-linear models}
-They do not. The neural network does as well as the linear models, and the random forest slightly
+The non-linear models do not predict better than the linear ones. The neural network does as well as the linear models, and the random forest slightly
 worse. This analysis therefore gives no sign of a non-linear effect that the linear models would miss.
 
 \subsection{The association between play and attention}
@@ -56,7 +56,7 @@ finding.
 \subsection{Player profiles}
 The silhouette is highest for seven groups (Figure~\ref{fig:choice} in the appendix), but its
 value is low (0.234). Players form a continuum rather than clearly separate types. Each
-group is built around one dominant genre (Figure~\ref{fig:profiles}), and fans of simulation and of
+group is built around one or two dominant genres (Figure~\ref{fig:profiles}), and fans of simulation and of
 puzzle and card games play much less than the others. The last group gathers games without a
 usable genre, and has no meaning as a player type. Six groups are stable. The simulation group is
 less so, with a Jaccard index of 0.70, below the usual threshold of 0.75.
@@ -112,7 +112,7 @@ whether play is logged or reported.
 \begin{table}[htbp]
 \centering
 \caption{Change in attention score for one standard deviation more of play, according
-to the measure used. Same 2,506 tests and 1,197 people in each row, same controls.}
+to the measure used. Same 2,506 tests and 1,197 people in each row (self-report available and at least eight weeks of tracking), same controls.}
 \label{tab:selfreport}
 \input{\resultsdir/tab_selfreport}
 \end{table}
@@ -139,6 +139,6 @@ significant ($p = 0.009$). This goes against the idea that shooters are the game
 most closely linked to attention. A caveat is that shooters take up little time in this sample: the
 median is about half an hour per week.
 
-With play before the first test only (949 people), the association with habitual play
+With play before the first test only (949 people with at least four weeks of tracking before it), the association with habitual play
 is weaker but remains (1.20, 95\% interval 0.49 to 1.91). In this smaller sample, the
 coefficients are again lower for shooters (0.44) than for other games (1.02).

@@ -72,20 +72,23 @@ people who have at least two tests (2,352 tests) and give each of them their own
 Everything that does not change between tests, such as education, then drops out of the
 comparison. Wave and device stay in the model, because both can change from one test to the next. The
 standard errors count the individual intercepts as parameters, which makes the intervals cautious.
+Neither this model nor those of the next two sections include the genre shares.
 
 \subsection{Logged and self-reported play}
 Participants stated once, when they joined the study, how much they play in an average
 week. After comparing this answer with logged play, I estimate the same regression three
 times on the same tests: with logged play over 14 days, with self-reported play, and with
-habitual logged play. Each measure is standardised, so that the coefficients can be compared.
+habitual logged play (defined in Section~\ref{sec:habitualmethod}). Each measure is standardised, so that the coefficients can be compared.
 
 \subsection{Exploratory analysis: habitual play and shooters}
+\label{sec:habitualmethod}
 Habitual play is the average number of hours per week over the whole period in which a person was
 tracked. I keep people tracked for at least eight weeks (1,322 people, 2,732 tests, median 31
 weeks). Linear models compare habitual play with play in the last 14 days, then shooters with other
 games, and are repeated with the logarithm of the reaction time as the outcome. They also control for
 the platforms a person has linked. Because this period can include play that took place
-\emph{after} a test, I repeat the analysis with the sessions before the first test only.
+\emph{after} a test, I repeat the analysis with the sessions before the first test only,
+for people tracked for at least four weeks before it.
 
 \subsection{Robustness checks}
 \label{sec:robustmethod}

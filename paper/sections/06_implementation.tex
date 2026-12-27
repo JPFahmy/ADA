@@ -30,7 +30,7 @@ are cautious ones: strong penalties, and at least 30 tests per leaf in the fores
 link is weak. A very flexible model also learns details that are due to chance and do not appear in new
 people, while a restrained model keeps only the general trend.
 
-Two problems had to be solved. The neural network first did no better than the mean ($R^2 = 0.001$),
-because the score was not standardised, and it then needed a wider range of penalties. The first
+Two problems had to be solved. The neural network first did no better than the mean ($R^2 = 0.001$).
+Standardising the score and widening the range of penalties solved this. The first
 $k$-means solution, with 20 random starts, was not the best one, so I raised the number of starts to 300.
 This was done before the attention scores of the groups were computed.

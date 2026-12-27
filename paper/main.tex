@@ -31,15 +31,19 @@
 \ifsiam\else\begin{center}\textcolor{red}{\textbf{Draft layout: SIAM class not found.}}\end{center}\fi
 
 \begin{abstract}
-Studies that link video games to attention mostly rely on what people say they
-play. This paper uses play time recorded by Steam, Xbox and Nintendo instead. It
-combines the Open Play data with 2,763 attention tests taken by 1,344 adult
-players, and asks whether the amount and type of play are associated with
-attention control, and whether non-linear models or player profiles reveal
-anything that a linear model misses. People who played more in the 14 days before
+Most studies that link video games to attention ask people how much they play.
+These self-reports rely on memory and agree only moderately with recorded play
+time. This paper uses logged play instead: the time that Steam, Xbox and Nintendo
+record automatically while a game is running. The data come from Open Play and
+cover 2,763 attention tests taken by 1,344 adult players. The paper asks whether the
+amount and type of play are associated with attention control. It also tests whether
+non-linear models or player profiles reveal anything that a linear model misses.
+People who played more in the 14 days before
 a test scored slightly higher, and this held in all seven robustness checks. The
-difference is small: adding play time raises the share of variation explained on
-unseen people from 12.2\% to 12.7\%. A random forest and a small neural network do
+difference is small: 0.9 points, or about 0.09 standard deviations, between the first
+and third quartiles of play time. Adding play time raises the share of variation explained on
+unseen people from 12.2\% to 12.7\%. Self-reported play leads to the
+same conclusion. A random forest and a small neural network do
 not predict better than linear models, and seven player profiles found by $k$-means
 differ little. When the same person played more than usual, their score did not
 rise. In an exploratory analysis, play over the whole tracked period was more
